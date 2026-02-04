@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBS Štvorboj - Taktika výdavkov</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">NBS Štvorboj • 3. kolo taktika</p>
+        <h1>Plánovač výdavkov tímu</h1>
+        <p class="lead">
+          Jednoduchý prehľad rozpočtu, aby ste videli, koľko ešte ostáva na taktiku,
+          presuny alebo občerstvenie.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="budget-title">
+        <div class="card-header">
+          <h2 id="budget-title">Rozpočet</h2>
+          <p class="muted">Nastavte celkový limit pre 3. kolo.</p>
+        </div>
+        <form class="budget-form" id="budget-form">
+          <label>
+            Celkový rozpočet (€)
+            <input type="number" id="budget" min="0" step="0.01" placeholder="napr. 80" required />
+          </label>
+          <button type="submit">Uložiť rozpočet</button>
+        </form>
+        <div class="summary">
+          <div>
+            <span class="label">Zadaný rozpočet</span>
+            <strong id="budget-total">0 €</strong>
+          </div>
+          <div>
+            <span class="label">Minuté</span>
+            <strong id="spent-total">0 €</strong>
+          </div>
+          <div>
+            <span class="label">Zostáva</span>
+            <strong id="remaining-total" class="positive">0 €</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="expense-title">
+        <div class="card-header">
+          <h2 id="expense-title">Nový výdavok</h2>
+          <p class="muted">Pridajte položku a hneď vidíte dopad.</p>
+        </div>
+        <form class="expense-form" id="expense-form">
+          <label>
+            Popis
+            <input type="text" id="expense-name" placeholder="napr. cestovné" required />
+          </label>
+          <label>
+            Suma (€)
+            <input type="number" id="expense-amount" min="0.01" step="0.01" placeholder="napr. 12" required />
+          </label>
+          <label>
+            Kategória
+            <select id="expense-category">
+              <option value="Logistika">Logistika</option>
+              <option value="Strava">Strava</option>
+              <option value="Materiál">Materiál</option>
+              <option value="Ostatné">Ostatné</option>
+            </select>
+          </label>
+          <button type="submit">Pridať výdavok</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-header">
+          <h2 id="list-title">Zoznam výdavkov</h2>
+          <p class="muted">Kliknite na koš pre odstránenie položky.</p>
+        </div>
+        <ul class="expense-list" id="expense-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Tip: držte si 10 % rezervu na neočakávané situácie v 3. kole.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
